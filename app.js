@@ -9,7 +9,7 @@ const songs = [
     title: "Silu Silu",
     artist: "S. P. Balasubrahmanyam",
     album: "Silu Silu Single",
-    cover: "cover_silu_silu.png",
+    cover: "/cover_silu_silu.png",
     url: "https://res.cloudinary.com/dusxzk4re/video/upload/v1781244468/03_Silu_Silu_uztd4k.wav",
     duration: "5:19" // approximate length based on bitrate/size
   },
