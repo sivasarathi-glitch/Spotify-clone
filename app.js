@@ -18,7 +18,7 @@ const songs = [
     title: "Muzhumathy",
     artist: "S. P. Balasubrahmanyam",
     album: "Muzhumathy Soundtrack",
-    cover: "assets/cover_muzhumathy.png",
+    cover: "/cover_muzhumathy.png",
     url: "https://res.cloudinary.com/dusxzk4re/video/upload/v1781244351/02_-_Muzhumathy_kch5yy.wav",
     duration: "5:16"
   },
@@ -27,7 +27,7 @@ const songs = [
     title: "Muzhumathy (Flute)",
     artist: "Flute Instrumental",
     album: "Muzhumathy Instrumentals",
-    cover: "assets/cover_muzhumathy_flute.png",
+    cover: "/cover_muzhumathy_flute.png",
     url: "https://res.cloudinary.com/dusxzk4re/video/upload/v1781244369/06_-_Muzhumathy_Flute_ogvldo.wav",
     duration: "5:16"
   }
@@ -39,7 +39,7 @@ const playlists = {
     id: "liked",
     name: "Liked Songs",
     desc: "Your personal library of favorite tunes.",
-    cover: "assets/cover_muzhumathy.png", // fallback or heart gradient icon
+    cover: "/cover_muzhumathy.png", // fallback or heart gradient icon
     isLikedPlaylist: true,
     songs: [] // populated dynamically from state
   },
@@ -47,21 +47,21 @@ const playlists = {
     id: "tamil-hits",
     name: "Tamil Hits 2026",
     desc: "The ultimate selection of vocal gems featuring S. P. Balasubrahmanyam.",
-    cover: "assets/cover_silu_silu.png",
+    cover: "/cover_silu_silu.png",
     songs: ["song-1", "song-2"]
   },
   "flute-classics": {
     id: "flute-classics",
     name: "Relaxing Flute Classics",
     desc: "Serene bamboo flute instrumentals for focus and relaxation.",
-    cover: "assets/cover_muzhumathy_flute.png",
+    cover: "/cover_muzhumathy_flute.png",
     songs: ["song-3"]
   },
   "daily-mix": {
     id: "daily-mix",
     name: "Daily Mix 1",
     desc: "A custom mix of vocals and instrumentals crafted just for you.",
-    cover: "assets/cover_muzhumathy.png",
+    cover: "/cover_muzhumathy.png",
     songs: ["song-1", "song-2", "song-3"]
   }
 };
@@ -261,12 +261,12 @@ function populateHomeGrids() {
   // Render Quick Play cards (6 items)
   // Let's create 6 items using our tracks and playlists
   const quickItems = [
-    { type: "song", id: "song-1", name: "Silu Silu", cover: "assets/cover_silu_silu.png" },
-    { type: "song", id: "song-2", name: "Muzhumathy", cover: "assets/cover_muzhumathy.png" },
-    { type: "song", id: "song-3", name: "Muzhumathy (Flute)", cover: "assets/cover_muzhumathy_flute.png" },
-    { type: "playlist", id: "tamil-hits", name: "Tamil Hits 2026", cover: "assets/cover_silu_silu.png" },
-    { type: "playlist", id: "flute-classics", name: "Relaxing Flute", cover: "assets/cover_muzhumathy_flute.png" },
-    { type: "playlist", id: "daily-mix", name: "Daily Mix 1", cover: "assets/cover_muzhumathy.png" }
+    { type: "song", id: "song-1", name: "Silu Silu", cover: "/cover_silu_silu.png" },
+    { type: "song", id: "song-2", name: "Muzhumathy", cover: "/cover_muzhumathy.png" },
+    { type: "song", id: "song-3", name: "Muzhumathy (Flute)", cover: "/cover_muzhumathy_flute.png" },
+    { type: "playlist", id: "tamil-hits", name: "Tamil Hits 2026", cover: "/cover_silu_silu.png" },
+    { type: "playlist", id: "flute-classics", name: "Relaxing Flute", cover: "/cover_muzhumathy_flute.png" },
+    { type: "playlist", id: "daily-mix", name: "Daily Mix 1", cover: "/cover_muzhumathy.png" }
   ];
   
   quickItems.forEach(item => {
