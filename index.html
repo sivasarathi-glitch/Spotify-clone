@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - Web Player: Music for everyone (Red Edition)</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a href="#" id="logo-link">
+          <!-- Red Spotify Custom Logo -->
+          <svg viewBox="0 0 24 24" width="130" height="40" class="spotify-logo-svg">
+            <path fill="#FF1E40" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.892-.98-.336.075-.67-.135-.746-.47-.077-.337.135-.67.472-.747 3.852-.88 7.15-.506 9.818 1.127.295.18.387.563.208.863zm1.223-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.66-1.11 8.233-.57 11.35 1.348.366.226.486.708.26 1.07zm.106-2.833C14.484 8.78 8.64 8.59 5.247 9.62c-.522.158-1.076-.14-1.234-.662-.158-.522.14-1.077.662-1.235 3.882-1.18 10.339-.96 14.316 1.4 0.47.28.624.89.345 1.36-.28.47-.89.623-1.36.345z"/>
+          </svg>
+        </a>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" data-target="home">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+          </li>
+          <li class="nav-item" data-target="search">
+            <i data-lucide="search"></i>
+            <span>Search</span>
+          </li>
+          <li class="nav-item" data-target="library">
+            <i data-lucide="library"></i>
+            <span>Your Library</span>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-actions">
+        <button class="action-btn create-playlist-btn">
+          <span class="btn-icon-wrapper plus-icon">
+            <i data-lucide="plus" size="16"></i>
+          </span>
+          <span>Create Playlist</span>
+        </button>
+        <button class="action-btn liked-songs-btn" id="liked-songs-sidebar-btn">
+          <span class="btn-icon-wrapper heart-icon">
+            <i data-lucide="heart" size="16" fill="#fff"></i>
+          </span>
+          <span>Liked Songs</span>
+        </button>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <!-- Playlist Navigation Scroll Area -->
+      <div class="sidebar-playlists">
+        <ul id="sidebar-playlist-list">
+          <li class="sidebar-playlist-item" data-playlist-id="liked">Liked Songs</li>
+          <li class="sidebar-playlist-item" data-playlist-id="tamil-hits">Tamil Hits 2026</li>
+          <li class="sidebar-playlist-item" data-playlist-id="flute-classics">Relaxing Flute Classics</li>
+          <li class="sidebar-playlist-item" data-playlist-id="daily-mix">Daily Mix 1</li>
+        </ul>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Sticky Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="nav-arrows">
+            <button class="arrow-btn" id="back-nav-btn"><i data-lucide="chevron-left"></i></button>
+            <button class="arrow-btn" id="forward-nav-btn" disabled><i data-lucide="chevron-right"></i></button>
+          </div>
+          <!-- Dynamic Search Box (Hidden by default, shown on Search tab) -->
+          <div class="search-input-container" id="header-search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="search-input" placeholder="What do you want to listen to?" autocomplete="off">
+            <button id="clear-search-btn" class="clear-btn"><i data-lucide="x" size="16"></i></button>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <button class="upgrade-btn">Explore Premium</button>
+          <div class="profile-menu" id="profile-dropdown-btn">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80" alt="Profile" class="profile-avatar">
+            <span class="profile-name">Sivasarathi</span>
+            <i data-lucide="chevron-down" size="16"></i>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Content Viewports -->
+      <div class="content-viewport">
+        
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home-section" class="content-pane active">
+          <h2 class="greeting-heading" id="greeting-title">Good afternoon</h2>
+          
+          <!-- Quick Play Grid -->
+          <div class="quick-play-grid" id="quick-play-grid">
+            <!-- Dynamically populated in app.js -->
+          </div>
+          
+          <!-- Recommendation Rows -->
+          <div class="shelf-container">
+            <div class="shelf-header">
+              <h3>Made For You</h3>
+              <span class="see-all">Show all</span>
+            </div>
+            <div class="cards-grid" id="made-for-you-grid">
+              <!-- Dynamically populated card grid -->
+            </div>
+          </div>
+
+          <div class="shelf-container">
+            <div class="shelf-header">
+              <h3>Recently Played</h3>
+              <span class="see-all">Show all</span>
+            </div>
+            <div class="cards-grid" id="recently-played-grid">
+              <!-- Dynamically populated card grid -->
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= SEARCH SECTION ================= -->
+        <section id="search-section" class="content-pane">
+          <div class="search-initial-view" id="search-categories-view">
+            <h3>Browse all</h3>
+            <div class="categories-grid">
+              <div class="category-card" style="--card-bg: #E1306C">
+                <span>Podcasts</span>
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=150&q=80" alt="Podcasts">
+              </div>
+              <div class="category-card" style="--card-bg: #FF2A54">
+                <span>Made For You</span>
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=150&q=80" alt="Made For You">
+              </div>
+              <div class="category-card" style="--card-bg: #1E3264">
+                <span>New Releases</span>
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=150&q=80" alt="New Releases">
+              </div>
+              <div class="category-card" style="--card-bg: #E8115B">
+                <span>Tamil Hits</span>
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=150&q=80" alt="Tamil">
+              </div>
+              <div class="category-card" style="--card-bg: #148A08">
+                <span>Pop</span>
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=150&q=80" alt="Pop">
+              </div>
+              <div class="category-card" style="--card-bg: #7D4B32">
+                <span>Classical</span>
+                <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=150&q=80" alt="Classical">
+              </div>
+              <div class="category-card" style="--card-bg: #477A95">
+                <span>Relaxing Flute</span>
+                <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=150&q=80" alt="Flute">
+              </div>
+              <div class="category-card" style="--card-bg: #BA5D07">
+                <span>Romantic</span>
+                <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=150&q=80" alt="Romantic">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Search Results (Filtered list) -->
+          <div class="search-results-view" id="search-results-view" style="display: none;">
+            <div class="results-layout">
+              <div class="top-result-container">
+                <h3>Top Result</h3>
+                <div class="top-result-card" id="top-result-card">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+              
+              <div class="songs-results-container">
+                <h3>Songs</h3>
+                <div class="songs-list-rows" id="search-songs-list">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= YOUR LIBRARY SECTION ================= -->
+        <section id="library-section" class="content-pane">
+          <h3>Playlists & Songs</h3>
+          <div class="library-header-tabs">
+            <button class="lib-tab active">Playlists</button>
+            <button class="lib-tab">Artists</button>
+            <button class="lib-tab">Albums</button>
+          </div>
+          
+          <div class="library-content-grid" id="library-grid">
+            <!-- Dynamically populated content -->
+          </div>
+        </section>
+        
+        <!-- ================= PLAYLIST DETAIL SECTION ================= -->
+        <section id="playlist-detail-section" class="content-pane">
+          <!-- Dynamic Playlist Header -->
+          <div class="playlist-header" id="playlist-header-container">
+            <!-- Populated dynamically -->
+          </div>
+          
+          <!-- Playlist controls (Play, Like, More) -->
+          <div class="playlist-controls-bar">
+            <button class="playlist-play-btn" id="playlist-hero-play-btn">
+              <i data-lucide="play" fill="#000" size="24"></i>
+            </button>
+            <button class="playlist-action-btn like-playlist-btn" id="playlist-hero-like-btn">
+              <i data-lucide="heart" size="28"></i>
+            </button>
+            <button class="playlist-action-btn more-options-btn">
+              <i data-lucide="more-horizontal" size="28"></i>
+            </button>
+          </div>
+          
+          <!-- Tracks Table -->
+          <div class="tracks-table-container">
+            <table class="tracks-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-album">Album</th>
+                  <th class="col-date">Date Added</th>
+                  <th class="col-duration"><i data-lucide="clock" size="16"></i></th>
+                </tr>
+              </thead>
+              <tbody id="playlist-tracks-body">
+                <!-- Tracks rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+    <!-- Bottom Music Player Bar -->
+    <footer class="player-bar">
+      <!-- Left: Track Details -->
+      <div class="player-left">
+        <img src="" alt="Album Cover" class="current-track-cover" id="player-track-cover" style="display: none;">
+        <div class="current-track-info" id="player-track-info">
+          <!-- Song Title -->
+          <div class="current-track-title-wrapper">
+            <span class="current-track-title scrollable-text" id="player-track-title">Select a track</span>
+          </div>
+          <!-- Artist Name -->
+          <span class="current-track-artist" id="player-track-artist"></span>
+        </div>
+        <button class="player-like-btn" id="player-like-btn" style="display: none;">
+          <i data-lucide="heart" size="16"></i>
+        </button>
+      </div>
+      
+      <!-- Center: Playback Controls & Progress Bar -->
+      <div class="player-center">
+        <div class="playback-controls">
+          <button class="control-btn" id="player-shuffle-btn" title="Shuffle"><i data-lucide="shuffle" size="16"></i></button>
+          <button class="control-btn" id="player-prev-btn" title="Previous"><i data-lucide="skip-back" size="20"></i></button>
+          <button class="play-pause-btn" id="player-play-btn" title="Play">
+            <i data-lucide="play" fill="#000" size="20" id="player-play-icon"></i>
+          </button>
+          <button class="control-btn" id="player-next-btn" title="Next"><i data-lucide="skip-forward" size="20"></i></button>
+          <button class="control-btn" id="player-repeat-btn" title="Repeat"><i data-lucide="repeat" size="16"></i></button>
+        </div>
+        
+        <div class="playback-progress">
+          <span class="time-label current-time" id="player-current-time">0:00</span>
+          <div class="progress-bar-container">
+            <input type="range" class="progress-slider" id="player-progress-slider" min="0" max="100" value="0">
+            <div class="progress-fill" id="player-progress-fill"></div>
+          </div>
+          <span class="time-label total-time" id="player-total-time">0:00</span>
+        </div>
+      </div>
+      
+      <!-- Right: Volume & Utilities -->
+      <div class="player-right">
+        <button class="util-btn" id="queue-btn" title="Queue"><i data-lucide="list-music" size="16"></i></button>
+        <button class="util-btn" id="device-btn" title="Connect to device"><i data-lucide="laptop-2" size="16"></i></button>
+        <div class="volume-container">
+          <button class="util-btn" id="volume-mute-btn" title="Mute/Unmute"><i data-lucide="volume-2" size="16"></i></button>
+          <div class="volume-slider-container">
+            <input type="range" class="volume-slider" id="player-volume-slider" min="0" max="100" value="70">
+            <div class="volume-fill" id="player-volume-fill"></div>
+          </div>
+        </div>
+        <button class="util-btn" id="fullscreen-btn" title="Fullscreen"><i data-lucide="maximize-2" size="16"></i></button>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
